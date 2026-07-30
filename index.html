@@ -2,75 +2,94 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio NMFT — Cuarto oscuro</title>
-<meta name="description" content="Studio NMFT — portfolio de fotografía. Retrato, editorial, producto, eventos, backstage y motion. Revelado en vivo.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Studio NMFT — Laboratorio Fotográfico Profesional</title>
+<meta name="description" content="Studio NMFT — Vanguardia en fotografía analógica y digital.">
 
+<!-- Tipografías de Alta Gama -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="mode-safelight">
 
+<!-- Atmósfera y Vanguardia Visual -->
+<div class="ambient-glow" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="safelight" aria-hidden="true"></div>
 
-<header class="nav">
-  <a href="#top" class="nav-logo">studio<span>.</span>nmft</a>
-  <button class="nav-toggle" id="navToggle">MENÚ</button>
+<!-- Barra de Navegación Glassmorphism Avanzado -->
+<header class="nav" id="navBar">
+  <div class="nav-brand-wrap">
+    <a href="#top" class="nav-logo">studio<span>.</span>nmft</a>
+    <span class="version-tag mono">PRO LAB</span>
+  </div>
+
+  <div class="lab-controls">
+    <button class="lab-btn mono highlight" id="viewToggle" title="Cambiar Vista">
+      VISTA: <span id="viewStatus">CUERDA</span>
+    </button>
+  </div>
+
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">MENÚ</button>
   <ul class="nav-links" id="navLinks">
     <li><a href="#retrato">Retrato</a></li>
     <li><a href="#editorial">Editorial</a></li>
     <li><a href="#producto">Producto</a></li>
     <li><a href="#eventos">Eventos</a></li>
     <li><a href="#backstage">Backstage</a></li>
-    <li><a href="#motion">Motion</a></li>
   </ul>
 </header>
 
 <section class="enlarger" id="top">
   <canvas id="dustCanvas" class="dust-canvas" aria-hidden="true"></canvas>
-  <div class="beam" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true" id="heroBeam"></div>
 
-  <div class="tray">
-    <div class="tray-liquid" aria-hidden="true"></div>
-    <img id="heroImg" src="img/img000.jpg" alt="Imagen destacada del portfolio, en proceso de revelado"
-         class="dev-photo" onerror="this.classList.add('is-missing')">
-    <div class="tray-fallback mono">
-      <span>img000.jpg</span>
-      <span class="tf-sub">reemplazar por imagen de tapa</span>
+  <div class="hero-content-wrap">
+    <div class="tray parallax-target" id="heroTray" data-speed="0.03">
+      <div class="tray-liquid" aria-hidden="true"></div>
+      <img id="heroImg" src="img/full/img000.jpg" alt="Imagen destacada del portfolio"
+           class="dev-photo" onerror="this.onerror=null; this.src='img/img000.jpg'; this.classList.add('is-missing')">
+      <div class="tray-fallback mono">
+        <span>img000.jpg</span>
+        <span class="tf-sub">reemplazar por imagen de tapa</span>
+      </div>
+      <div class="tray-label mono">BANDEJA A · REVELADOR ACTIVO</div>
     </div>
-    <div class="tray-label mono">BANDEJA A · REVELADOR</div>
-  </div>
 
-  <div class="hero-overlay">
-    <div class="hero-text">
-      <span class="eyebrow">Cuarto oscuro — Exposición N°001</span>
-      <h1>Cada imagen nace <em>a oscuras</em><br>antes de existir.</h1>
-      <p>Fotografía de espíritu analógico, oficio digital. Olympus M10 y filtros de película como leitmotiv — Villa Ciudad Parque, Calamuchita.</p>
+    <div class="hero-overlay">
+      <div class="hero-text parallax-target" data-speed="-0.04">
+        <span class="eyebrow load-anim">Exposición N°001</span>
+        <h1 class="load-anim">Cada imagen nace <em>a oscuras</em><br>antes de existir.</h1>
+        <p class="load-anim">Fotografía de espíritu analógico, oficio digital. Capturando la luz con precisión editorial y estética de vanguardia.</p>
+      </div>
+      <div class="hero-scroll mono load-anim">SCROLL ↓</div>
     </div>
-    <div class="hero-scroll mono">BAJAR A LA CUERDA ↓</div>
   </div>
 </section>
 
-<main id="rolls"></main>
+<main id="rolls" class="rolls-container"></main>
 
-<div class="lighttable" id="lighttable">
+<!-- Mesa de Luz Accesible (Lightbox) -->
+<div class="lighttable" id="lighttable" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="lt-frame">
-    <button class="lt-prev mono" id="ltPrev" aria-label="Anterior">← ANT</button>
+    <button class="lt-prev mono" id="ltPrev">← ANT</button>
     <div class="lt-glow">
-      <img id="ltImg" src="" alt="">
+      <img id="ltImg" src="" alt="Fotografía en mesa de luz">
+      <div class="lt-metadata mono" id="ltMeta">
+        <span>35MM FORMAT</span> · <span>NMFT STUDIO LAB</span>
+      </div>
     </div>
     <div class="lt-cap">
       <span id="ltIdx" class="mono"></span>
       <span id="ltTitle" class="mono"></span>
     </div>
     <div class="lt-nav-row">
-      <button class="lt-next mono" id="ltNext" aria-label="Siguiente">SIG →</button>
+      <button class="lt-next mono" id="ltNext">SIG →</button>
     </div>
-    <button class="lt-close mono" id="ltClose" aria-label="Cerrar">CERRAR ✕</button>
+    <button class="lt-close mono" id="ltClose">CERRAR ✕</button>
   </div>
 </div>
 
@@ -81,7 +100,6 @@
     <div class="f-links">
       <a class="mono" href="mailto:hola@studio.nmft.ar">hola@studio.nmft.ar</a>
       <a class="mono" href="https://instagram.com" target="_blank" rel="noopener">@studio.nmft</a>
-      <a class="mono" href="https://nmft.ar" target="_blank" rel="noopener">NMFT Studio →</a>
       <span class="mono" id="year"></span>
     </div>
   </div>
