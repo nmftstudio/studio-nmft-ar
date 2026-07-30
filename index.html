@@ -3,294 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio NMFT — Fotografía</title>
-<meta name="description" content="Studio NMFT — portfolio de fotografía. Retrato, editorial, producto, eventos, backstage y motion.">
+<title>Studio NMFT — Cuarto oscuro</title>
+<meta name="description" content="Studio NMFT — portfolio de fotografía. Retrato, editorial, producto, eventos, backstage y motion. Revelado en vivo.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<style>
-  :root{
-    --paper:#ffffff;
-    --ink:#141414;
-    --graphite:#6b6b67;
-    --line:#e6e4df;
-    --stone:#f3f2ee;
-    --accent:#2f8f88;
-    --gap: clamp(2px, 0.4vw, 8px);
-    --pad: clamp(20px, 5vw, 64px);
-  }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
-  }
-
-  a{color:inherit; text-decoration:none;}
-
-  .mono{
-    font-family:'JetBrains Mono', monospace;
-    letter-spacing:0.04em;
-  }
-
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--graphite);
-  }
-
-  /* ---------- NAV ---------- */
-  .nav{
-    position:sticky; top:0; z-index:50;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px var(--pad);
-    background:rgba(255,255,255,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-logo{
-    font-family:'Fraunces', serif;
-    font-size:18px;
-    font-weight:500;
-    letter-spacing:0.01em;
-  }
-  .nav-logo span{color:var(--accent);}
-  .nav-links{
-    display:flex; gap:22px; list-style:none;
-  }
-  .nav-links a{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--graphite);
-    padding-bottom:4px;
-    border-bottom:1px solid transparent;
-    transition:color .15s ease, border-color .15s ease;
-  }
-  .nav-links a:hover{color:var(--ink);}
-  .nav-links a.active{color:var(--ink); border-color:var(--accent);}
-  .nav-toggle{display:none; font-family:'JetBrains Mono',monospace; font-size:11px; background:none; border:1px solid var(--line); padding:6px 10px; cursor:pointer;}
-
-  @media (max-width:760px){
-    .nav-links{
-      position:fixed; top:57px; left:0; right:0;
-      background:var(--paper); border-bottom:1px solid var(--line);
-      flex-direction:column; gap:0;
-      max-height:0; overflow:hidden;
-      transition:max-height .25s ease;
-    }
-    .nav-links.open{max-height:400px;}
-    .nav-links a{padding:14px var(--pad); border-bottom:1px solid var(--line); width:100%;}
-    .nav-toggle{display:block;}
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    height:88vh; min-height:480px;
-    overflow:hidden;
-    border-bottom:1px solid var(--line);
-  }
-  .hero-media{
-    position:absolute; inset:0;
-    background:var(--stone);
-  }
-  .hero-media img{width:100%; height:100%; object-fit:cover; display:block;}
-  .hero-fallback{
-    display:none;
-    position:absolute; inset:0;
-    align-items:center; justify-content:center;
-    flex-direction:column; gap:6px;
-    background:
-      repeating-linear-gradient(135deg, #f3f2ee 0px, #f3f2ee 22px, #ebeae5 22px, #ebeae5 44px);
-  }
-  .hero-media img.is-missing{display:none;}
-  .hero-media img.is-missing ~ .hero-fallback{display:flex;}
-
-  .hero-overlay{
-    position:absolute; left:0; right:0; bottom:0;
-    padding:var(--pad);
-    display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
-    background:linear-gradient(to top, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0) 100%);
-  }
-  .hero-text h1{
-    font-family:'Fraunces', serif;
-    font-weight:400;
-    font-style:italic;
-    font-size:clamp(28px, 4.4vw, 56px);
-    max-width:14ch;
-    line-height:1.08;
-    margin-top:10px;
-  }
-  .hero-text p{
-    max-width:38ch;
-    color:var(--graphite);
-    font-size:14px;
-    margin-top:14px;
-  }
-  .hero-scroll{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--graphite);
-    writing-mode:vertical-rl;
-    display:flex; align-items:center; gap:8px;
-  }
-  @media (max-width:600px){
-    .hero-overlay{flex-direction:column; align-items:flex-start;}
-    .hero-scroll{display:none;}
-  }
-
-  /* ---------- SECTIONS ---------- */
-  section.category{
-    padding:96px var(--pad) 40px;
-    scroll-margin-top:66px;
-    border-bottom:1px solid var(--line);
-  }
-  .cat-head{
-    display:flex; justify-content:space-between; align-items:flex-end;
-    gap:24px; margin-bottom:36px;
-    flex-wrap:wrap;
-  }
-  .cat-head h2{
-    font-family:'Fraunces', serif;
-    font-weight:400;
-    font-size:clamp(26px, 3vw, 40px);
-    margin-top:6px;
-  }
-  .cat-head p{
-    max-width:46ch;
-    color:var(--graphite);
-    font-size:14px;
-  }
-  .cat-count{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--graphite);
-    white-space:nowrap;
-  }
-
-  /* ---------- GRID ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    grid-auto-rows:19vw;
-    gap:var(--gap);
-  }
-  figure.card{
-    position:relative;
-    overflow:hidden;
-    background:var(--stone);
-    cursor:zoom-in;
-  }
-  figure.card.feat{grid-column:span 2; grid-row:span 2;}
-  figure.card img{
-    width:100%; height:100%;
-    object-fit:cover; display:block;
-    transition:transform .5s ease;
-  }
-  figure.card:hover img{transform:scale(1.03);}
-  figure.card img.is-missing{display:none;}
-
-  .card-fallback{
-    display:none;
-    position:absolute; inset:0;
-    flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    text-align:center; padding:10px;
-    background:repeating-linear-gradient(135deg, #f3f2ee 0px, #f3f2ee 16px, #ebeae5 16px, #ebeae5 32px);
-  }
-  figure.card img.is-missing ~ .card-fallback{display:flex;}
-  .card-fallback .fn{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink);}
-  .card-fallback .fc{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--graphite); text-transform:uppercase; letter-spacing:.08em;}
-
-  .card-meta{
-    position:absolute; left:0; right:0; bottom:0;
-    padding:10px 12px;
-    display:flex; justify-content:space-between; align-items:flex-end;
-    background:linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0));
-    opacity:0; transition:opacity .2s ease;
-    pointer-events:none;
-  }
-  figure.card:hover .card-meta{opacity:1;}
-  .card-meta .idx{font-family:'JetBrains Mono',monospace; font-size:10px; color:#fff;}
-  .card-meta .ttl{font-family:'Inter',sans-serif; font-size:11px; color:#fff; text-align:right; max-width:60%;}
-
-  @media (max-width:900px){
-    .grid{grid-template-columns:repeat(2, 1fr); grid-auto-rows:32vw;}
-    figure.card.feat{grid-column:span 2; grid-row:span 1;}
-  }
-  @media (max-width:560px){
-    .grid{grid-template-columns:1fr; grid-auto-rows:80vw;}
-    figure.card.feat{grid-column:span 1;}
-  }
-
-  /* ---------- LIGHTBOX ---------- */
-  .lightbox{
-    position:fixed; inset:0; z-index:100;
-    background:rgba(255,255,255,0.98);
-    display:none;
-    align-items:center; justify-content:center;
-    padding:var(--pad);
-  }
-  .lightbox.open{display:flex;}
-  .lb-frame{
-    position:relative;
-    max-width:min(1100px, 92vw);
-    max-height:86vh;
-    width:100%;
-    display:flex; flex-direction:column; gap:14px;
-  }
-  .lb-frame img{
-    width:100%; max-height:74vh;
-    object-fit:contain;
-    background:var(--stone);
-  }
-  .lb-cap{
-    display:flex; justify-content:space-between; align-items:center; gap:12px;
-    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--graphite);
-  }
-  .lb-close, .lb-prev, .lb-next{
-    position:absolute;
-    background:none; border:1px solid var(--line);
-    font-family:'JetBrains Mono',monospace; font-size:11px;
-    padding:8px 12px; cursor:pointer; color:var(--ink);
-  }
-  .lb-close{top:-46px; right:0;}
-  .lb-prev{left:-56px; top:50%; transform:translateY(-50%);}
-  .lb-next{right:-56px; top:50%; transform:translateY(-50%);}
-  @media (max-width:760px){
-    .lb-prev, .lb-next{position:static; transform:none;}
-    .lb-close{top:auto; bottom:-44px; right:0;}
-    .lb-nav-row{display:flex; justify-content:space-between; margin-top:8px;}
-  }
-
-  /* ---------- FOOTER ---------- */
-  footer{
-    padding:56px var(--pad) 40px;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;
-  }
-  footer .f-brand{font-family:'Fraunces', serif; font-size:15px;}
-  footer .f-links{display:flex; gap:20px; flex-wrap:wrap;}
-  footer a.mono, footer span.mono{font-size:11px; color:var(--graphite);}
-  footer a.mono:hover{color:var(--accent);}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="safelight" aria-hidden="true"></div>
+
 <header class="nav">
   <a href="#top" class="nav-logo">studio<span>.</span>nmft</a>
   <button class="nav-toggle" id="navToggle">MENÚ</button>
@@ -304,198 +30,64 @@
   </ul>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="hero-media">
-    <img id="heroImg" src="img/img000.jpg" alt="Imagen destacada del portfolio">
-    <div class="hero-fallback">
-      <span class="fn mono">img000.jpg</span>
-      <span class="fc mono">reemplazar por imagen hero</span>
+<section class="enlarger" id="top">
+  <canvas id="dustCanvas" class="dust-canvas" aria-hidden="true"></canvas>
+  <div class="beam" aria-hidden="true"></div>
+
+  <div class="tray">
+    <div class="tray-liquid" aria-hidden="true"></div>
+    <img id="heroImg" src="img/img000.jpg" alt="Imagen destacada del portfolio, en proceso de revelado"
+         class="dev-photo" onerror="this.classList.add('is-missing')">
+    <div class="tray-fallback mono">
+      <span>img000.jpg</span>
+      <span class="tf-sub">reemplazar por imagen de tapa</span>
     </div>
+    <div class="tray-label mono">BANDEJA A · REVELADOR</div>
   </div>
+
   <div class="hero-overlay">
     <div class="hero-text">
-      <span class="eyebrow">Portfolio — Fotografía</span>
-      <h1>Cada imagen es un instante único</h1>
-      <p>Fotografía y Video</p>
+      <span class="eyebrow">Cuarto oscuro — Exposición N°001</span>
+      <h1>Cada imagen nace <em>a oscuras</em><br>antes de existir.</h1>
+      <p>Fotografía de espíritu analógico, oficio digital. Olympus M10 y filtros de película como leitmotiv — Villa Ciudad Parque, Calamuchita.</p>
     </div>
-    <div class="hero-scroll mono">SCROLL ↓</div>
+    <div class="hero-scroll mono">BAJAR A LA CUERDA ↓</div>
   </div>
 </section>
 
-<!-- ============ CATEGORÍAS (generadas por JS) ============ -->
-<main id="categories"></main>
+<main id="rolls"></main>
 
-<!-- ============ LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox">
-  <div class="lb-frame">
-    <button class="lb-prev mono" id="lbPrev">← ANT</button>
-    <img id="lbImg" src="" alt="">
-    <div class="lb-cap">
-      <span id="lbIdx" class="mono"></span>
-      <span id="lbTitle"></span>
+<div class="lighttable" id="lighttable">
+  <div class="lt-frame">
+    <button class="lt-prev mono" id="ltPrev" aria-label="Anterior">← ANT</button>
+    <div class="lt-glow">
+      <img id="ltImg" src="" alt="">
     </div>
-    <div class="lb-nav-row">
-      <button class="lb-next mono" id="lbNext">SIG →</button>
+    <div class="lt-cap">
+      <span id="ltIdx" class="mono"></span>
+      <span id="ltTitle" class="mono"></span>
     </div>
-    <button class="lb-close mono" id="lbClose">CERRAR ✕</button>
+    <div class="lt-nav-row">
+      <button class="lt-next mono" id="ltNext" aria-label="Siguiente">SIG →</button>
+    </div>
+    <button class="lt-close mono" id="ltClose" aria-label="Cerrar">CERRAR ✕</button>
   </div>
 </div>
 
-<!-- ============ FOOTER ============ -->
 <footer>
-  <div class="f-brand">studio.nmft</div>
-  <div class="f-links">
-    <a class="mono" href="mailto:hola@studio.nmft.ar">hola@nmft.ar</a>
-    <a class="mono" href="https://instagram.com" target="_blank" rel="noopener">@studio.nmft</a>
-    <a class="mono" href="https://nmft.ar" target="_blank" rel="noopener">NMFT Studio →</a>
-    <span class="mono" id="year"></span>
+  <div class="sprockets" aria-hidden="true"></div>
+  <div class="f-inner">
+    <div class="f-brand">studio<span>.</span>nmft</div>
+    <div class="f-links">
+      <a class="mono" href="mailto:hola@studio.nmft.ar">hola@studio.nmft.ar</a>
+      <a class="mono" href="https://instagram.com" target="_blank" rel="noopener">@studio.nmft</a>
+      <a class="mono" href="https://nmft.ar" target="_blank" rel="noopener">NMFT Studio →</a>
+      <span class="mono" id="year"></span>
+    </div>
   </div>
 </footer>
 
-<script>
-/* =========================================================
-   STUDIO NMFT — bosquejo de portfolio
-   Las imágenes se cargan desde /img/imgNNN.jpg (000 a 050).
-   Si el archivo no existe todavía, se muestra un placeholder
-   con el nombre esperado — no hay que tocar el código al
-   ir subiendo las fotos reales, solo poner el archivo con
-   el nombre correcto en la carpeta /img.
-   ========================================================= */
-
-const CATEGORIES = [
-  { id:'retrato',   label:'Retrato',    range:[0,8],
-    desc:'Personas, luz natural, miradas que sostienen la cámara.' },
-  { id:'editorial', label:'Editorial',  range:[9,17],
-    desc:'Moda y proyectos personales con dirección de arte propia.' },
-  { id:'producto',  label:'Producto',   range:[18,25],
-    desc:'Objetos, texturas y detalle técnico para marcas y comercios.' },
-  { id:'eventos',   label:'Eventos',    range:[26,34],
-    desc:'Cobertura documental de bodas, presentaciones y encuentros.' },
-  { id:'backstage', label:'Backstage',  range:[35,42],
-    desc:'El detrás de escena: proceso, equipo, lo que no se ve en el resultado final.' },
-  { id:'motion',    label:'Motion',     range:[43,50],
-    desc:'Fotogramas y stills extraídos de piezas audiovisuales.' },
-];
-
-function pad(n){ return String(n).padStart(3,'0'); }
-
-// construye la lista plana de imágenes con su categoría
-const ALL_IMAGES = [];
-CATEGORIES.forEach(cat=>{
-  for(let i=cat.range[0]; i<=cat.range[1]; i++){
-    ALL_IMAGES.push({ idx:i, catId:cat.id, catLabel:cat.label });
-  }
-});
-
-const main = document.getElementById('categories');
-
-CATEGORIES.forEach(cat=>{
-  const count = cat.range[1]-cat.range[0]+1;
-  const section = document.createElement('section');
-  section.className = 'category';
-  section.id = cat.id;
-
-  section.innerHTML = `
-    <div class="cat-head">
-      <div>
-        <span class="eyebrow">Categoría</span>
-        <h2>${cat.label}</h2>
-        <p>${cat.desc}</p>
-      </div>
-      <span class="cat-count mono">${pad(count)} IMÁGENES</span>
-    </div>
-    <div class="grid" data-cat="${cat.id}"></div>
-  `;
-  main.appendChild(section);
-
-  const grid = section.querySelector('.grid');
-  for(let i=cat.range[0]; i<=cat.range[1]; i++){
-    const isFeat = (i === cat.range[0]);
-    const fig = document.createElement('figure');
-    fig.className = 'card' + (isFeat ? ' feat' : '');
-    fig.dataset.idx = i;
-    fig.innerHTML = `
-      <img src="img/img${pad(i)}.jpg" alt="${cat.label} — img${pad(i)}" loading="lazy"
-           onerror="this.classList.add('is-missing')">
-      <div class="card-fallback">
-        <span class="fn">img${pad(i)}.jpg</span>
-        <span class="fc">${cat.label}</span>
-      </div>
-      <figcaption class="card-meta">
-        <span class="idx">IMG—${pad(i)}</span>
-        <span class="ttl">Título — completar</span>
-      </figcaption>
-    `;
-    grid.appendChild(fig);
-  }
-});
-
-// ---------- lightbox ----------
-const lb = document.getElementById('lightbox');
-const lbImg = document.getElementById('lbImg');
-const lbIdx = document.getElementById('lbIdx');
-const lbTitle = document.getElementById('lbTitle');
-let currentPos = 0;
-
-function openLightbox(idx){
-  currentPos = ALL_IMAGES.findIndex(im => im.idx === idx);
-  renderLightbox();
-  lb.classList.add('open');
-}
-function renderLightbox(){
-  const item = ALL_IMAGES[currentPos];
-  lbImg.src = `img/img${pad(item.idx)}.jpg`;
-  lbIdx.textContent = `IMG—${pad(item.idx)}`;
-  lbTitle.textContent = `${item.catLabel} · Título — completar`;
-}
-function closeLightbox(){ lb.classList.remove('open'); }
-
-document.getElementById('categories').addEventListener('click', e=>{
-  const card = e.target.closest('figure.card');
-  if(card) openLightbox(Number(card.dataset.idx));
-});
-document.getElementById('lbClose').addEventListener('click', closeLightbox);
-document.getElementById('lbPrev').addEventListener('click', ()=>{
-  currentPos = (currentPos - 1 + ALL_IMAGES.length) % ALL_IMAGES.length;
-  renderLightbox();
-});
-document.getElementById('lbNext').addEventListener('click', ()=>{
-  currentPos = (currentPos + 1) % ALL_IMAGES.length;
-  renderLightbox();
-});
-lb.addEventListener('click', e=>{ if(e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e=>{
-  if(!lb.classList.contains('open')) return;
-  if(e.key === 'Escape') closeLightbox();
-  if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
-  if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
-});
-
-// ---------- nav mobile toggle ----------
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', ()=> navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click', ()=> navLinks.classList.remove('open'));
-});
-
-// ---------- nav highlight activo ----------
-const navAnchors = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section.category');
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      navAnchors.forEach(a=>a.classList.remove('active'));
-      const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-      if(link) link.classList.add('active');
-    }
-  });
-}, { rootMargin:'-45% 0px -50% 0px' });
-sections.forEach(s=>observer.observe(s));
-
-// ---------- año footer ----------
-document.getElementById('year').textContent = '© ' + new Date().getFullYear() + ' Studio NMFT';
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
